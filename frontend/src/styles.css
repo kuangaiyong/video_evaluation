@@ -1,0 +1,19 @@
+body {
+  margin: 0;
+  background: #f5f7fb;
+  color: #1f2d3d;
+  font-family: Inter, "Microsoft YaHei", Arial, sans-serif;
+}
+
+.page {
+  padding: 24px;
+}
+
+.page-card {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.muted {
+  color: #8492a6;
+}
