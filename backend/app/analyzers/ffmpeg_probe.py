@@ -17,9 +17,13 @@ def _parse_rate(value: str | None) -> float | None:
         return None
 
 
-def probe_media(source: str, timeout_seconds: int = 30) -> dict[str, Any]:
+def probe_media(
+    source: str,
+    timeout_seconds: int = 30,
+    ffprobe_path: str = "ffprobe",
+) -> dict[str, Any]:
     command = [
-        "ffprobe",
+        ffprobe_path,
         "-v",
         "error",
         "-show_format",
@@ -37,7 +41,11 @@ def probe_media(source: str, timeout_seconds: int = 30) -> dict[str, Any]:
             check=False,
         )
     except FileNotFoundError as exc:
-        raise ProbeError("ffprobe executable was not found") from exc
+        raise ProbeError(
+            f"ffprobe executable was not found: {ffprobe_path}. "
+            "Install FFmpeg and add ffprobe to PATH, or set FFPROBE_PATH to the full "
+            "ffprobe executable path."
+        ) from exc
     except subprocess.TimeoutExpired as exc:
         raise ProbeError("ffprobe timed out") from exc
 

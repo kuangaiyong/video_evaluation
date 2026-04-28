@@ -69,7 +69,7 @@ class EvaluationProcessor:
 
     def _process_running_task(self, task: EvaluationTask) -> None:
         source = self._resolve_source(task)
-        probe = probe_media(source)
+        probe = probe_media(source, ffprobe_path=self.settings.ffprobe_path)
         probe_summary = summarize_probe(probe)
         self.queue.set_progress(task.task_id, {"status": "running", "progress": 45})
 

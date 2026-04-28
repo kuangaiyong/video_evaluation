@@ -54,6 +54,7 @@ pytest
 
 ## 注意事项
 
-- Worker 依赖本机可执行 `ffprobe`，请先安装 FFmpeg 并加入 `PATH`。
+- Worker 依赖本机可执行 `ffprobe`，请先安装 FFmpeg 并加入 `PATH`。如未加入 `PATH`，可在 `.env` 中设置 `FFPROBE_PATH=C:\ffmpeg\bin\ffprobe.exe`。
+- 如果 MySQL 密码包含 `@`、`:` 等 URL 保留字符，后端会在加载 `DATABASE_URL` 时自动编码账号密码部分；也可以在 `.env` 中手动写成 `%40`、`%3A` 等标准 URL 编码形式。
 - 当前质量检测先打通基础闭环，黑白帧、模糊、卡顿、音量等窗口级检测模块已预留，后续可在 Worker 中接入抽帧和音频特征分析。
 - 生产环境建议将自动建表替换为 Alembic 迁移，并将证据存储从本地文件系统切换到 MinIO、S3 或 NAS。
